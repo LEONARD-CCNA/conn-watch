@@ -1,0 +1,17 @@
+# Started by hand. The registries limit how often one address may ask, so this is not part of CI.
+name: Real path and owners
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: python -m connwatch whois 8.8.8.8
+      - run: python -m connwatch whois 41.90.64.1
+      - run: python -m connwatch trace one.one.one.one || [ $? -eq 1 ]
+      - run: python -m connwatch report report.html --trace one.one.one.one
+      - uses: actions/upload-artifact@v6
+        with: { name: report, path: report.html }

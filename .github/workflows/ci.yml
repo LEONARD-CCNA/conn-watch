@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+        exclude: [{ os: windows-latest, python: '3.11' }]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '${{ matrix.python }}' }
+      - run: python -m unittest -v
+      - run: python -m connwatch now --all || [ $? -eq 1 ]
+        shell: bash
+      - name: Trace through two routers
+        if: runner.os == 'Linux'
+        run: sudo tests/routers.sh "$(which python)"
+      - name: Lint and install
+        if: runner.os == 'Linux'
+        run: pip install ruff . && ruff check . && ruff format --check . && conn-watch --help

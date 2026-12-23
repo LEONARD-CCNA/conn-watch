@@ -1,0 +1,8 @@
+"System","4","Services","0","144 K"
+"lsass.exe","980","Services","0","18,212 K"
+"svchost.exe","1012","Services","0","14,020 K"
+"svchost.exe","2216","Services","0","9,880 K"
+"postgres.exe","3380","Services","0","21,440 K"
+"helper32.exe","6120","Console","1","8,316 K"
+"chrome.exe","7204","Console","1","310,772 K"
+"node.exe","8840","Console","1","88,904 K"
